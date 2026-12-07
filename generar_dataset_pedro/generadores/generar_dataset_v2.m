@@ -23,9 +23,9 @@ semilla = 42;
 rng(semilla);           % Reproducibilidad (afecta waypoints Y el LHS)
 
 %% 2. RANGOS DE LAS VARIABLES OPERATIVAS (sorteadas via LHS)
-ROP_range = [1, 60];       % [mm/min]  
-RPM_range = [1000, 2000];  % [rpm]     
-UCS_range = [20, 30];      % [MPa]     
+ROP_range = [3, 20];       % [mm/min]  
+RPM_range = [750, 1850];   % [rpm]     
+UCS_range = [8, 18];       % [MPa]     
 
 %% 3. PARÁMETROS FIJOS DEL SISTEMA (mismos que Main.m / generar_dataset.m)
 

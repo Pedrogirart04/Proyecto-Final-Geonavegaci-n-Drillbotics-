@@ -68,7 +68,7 @@ for i, nombre in enumerate(NOMBRES):
     plt.title(f"Residuo vs {nombre}")
     plt.grid(True)
     plt.tight_layout()
-    plt.savefig(f"residuo_vs_input_{i}.png", dpi=120)
+    plt.savefig(f"figuras/residuo_vs_input_{i}.png", dpi=120)
     plt.close()
 
 print("\nGráficos guardados: residuo_vs_input_0..3.png")

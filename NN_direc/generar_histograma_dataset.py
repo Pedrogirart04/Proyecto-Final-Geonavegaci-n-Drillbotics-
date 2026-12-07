@@ -14,8 +14,8 @@ import os
 import pandas as pd
 import matplotlib.pyplot as plt
 
-DATASET_PATH = "dataset_F_k_ROP_RPM_UCS.csv"
-OUTPUT_PATH = "figures/distribucion_dataset_v2.png"
+DATASET_PATH = "datos/dataset_F_k_ROP_RPM_UCS.csv"
+OUTPUT_PATH = "figuras/distribucion_dataset_v2.png"
 
 df = pd.read_csv(DATASET_PATH)
 
