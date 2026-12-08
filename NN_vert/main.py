@@ -42,7 +42,7 @@ if __name__ == "__main__":
 
     # ── 2. Preparar dataset ───────────────────────────────────
     t0 = time.time()
-    X_train, y_train, X_val, y_val, stats = preparar_dataset(X, y, probeta_id)
+    X_train, y_train, X_val, y_val, stats = preparar_dataset(X, y, probeta_id, id_val_fijo=23.3)
     print(f"Tiempo preparación dataset: {time.time() - t0:.2f}s")
 
     # ── 3. Crear la red ───────────────────────────────────────
@@ -79,9 +79,9 @@ if __name__ == "__main__":
     print("EJEMPLO — ESTIMACIÓN DE UCS")
     print("=" * 65)
     modelo.eval()
-    rop_ejemplo = 15.0
-    rpm_ejemplo = 1500.0
-    UCS_real_ejemplo = 25.0  # [MPa] valor "verdadero" supuesto, DENTRO del rango de entrenamiento
+    rop_ejemplo = 12.0
+    rpm_ejemplo = 1400.0
+    UCS_real_ejemplo = 10.0  # [MPa] valor "verdadero" supuesto, DENTRO del rango de entrenamiento
     a = 1.5 * 25.4 / 2
     wob_ejemplo = np.pi * a * UCS_real_ejemplo * rop_ejemplo / (2 * rpm_ejemplo)  # WOB que daría la fórmula
 

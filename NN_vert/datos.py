@@ -47,7 +47,7 @@ def cargar_datos(ruta=DATASET_PATH):
 # NORMALIZACIÓN Y PREPARACIÓN DEL DATASET
 # ─────────────────────────────────────────────────────────────
 
-def preparar_dataset(X, y, probeta_id, fraccion_val=FRACCION_VAL):
+def preparar_dataset(X, y, probeta_id, fraccion_val=FRACCION_VAL, id_val_fijo=None):
     """
     Normaliza inputs y outputs a [0,1] y divide en train/validación.
 
@@ -64,7 +64,17 @@ def preparar_dataset(X, y, probeta_id, fraccion_val=FRACCION_VAL):
         X            : array (N, 3) — inputs sin normalizar [ROP, RPM, WOB]
         y            : array (N, 1) — outputs sin normalizar [UCS]
         probeta_id   : array (N,)   — id de probeta de cada punto
-        fraccion_val : fracción de PROBETAS para validación
+        fraccion_val : fracción de PROBETAS para validación (ignorado si
+                       se pasa id_val_fijo)
+        id_val_fijo  : id (o lista de ids) de probeta a usar como
+                       validación de forma fija, en vez de elegir al azar.
+                       Con el dataset real (solo 3 probetas) un split al
+                       azar puede dejar en validación la probeta de UCS
+                       más bajo o más alto, obligando a la red a
+                       extrapolar en vez de interpolar. Fijando la
+                       probeta del medio como validación nos aseguramos
+                       de medir interpolación, que es lo único
+                       representativo con tan pocos grupos.
 
     Returns:
         X_train, y_train, X_val, y_val, stats
@@ -84,10 +94,14 @@ def preparar_dataset(X, y, probeta_id, fraccion_val=FRACCION_VAL):
 
     # Split por probeta completa
     ids_unicos = np.unique(probeta_id)
-    n_val_probetas = max(1, int(len(ids_unicos) * fraccion_val))
 
-    ids_perm = np.random.permutation(ids_unicos)
-    ids_val = set(ids_perm[:n_val_probetas].tolist())
+    if id_val_fijo is not None:
+        ids_val_lista = id_val_fijo if isinstance(id_val_fijo, (list, tuple, set, np.ndarray)) else [id_val_fijo]
+        ids_val = set(ids_val_lista)
+    else:
+        n_val_probetas = max(1, int(len(ids_unicos) * fraccion_val))
+        ids_perm = np.random.permutation(ids_unicos)
+        ids_val = set(ids_perm[:n_val_probetas].tolist())
 
     mask_val = np.array([pid in ids_val for pid in probeta_id])
     mask_train = ~mask_val
@@ -98,11 +112,10 @@ def preparar_dataset(X, y, probeta_id, fraccion_val=FRACCION_VAL):
     y_val   = torch.tensor(y_norm[mask_val],   dtype=torch.float32)
 
     print(f"\nDataset:")
-    print(f"  Train: {mask_train.sum()} puntos ({len(ids_unicos) - n_val_probetas} probetas)")
-    print(f"  Val:   {mask_val.sum()} puntos ({n_val_probetas} probetas)")
+    print(f"  Train: {mask_train.sum()} puntos ({len(ids_unicos) - len(ids_val)} probetas)")
+    print(f"  Val:   {mask_val.sum()} puntos ({len(ids_val)} probetas)")
 
     return X_train, y_train, X_val, y_val, stats
-
 
 def desnormalizar_y(y_norm, stats):
     """Convierte outputs normalizados [0,1] de vuelta a unidades reales (UCS en MPa)."""

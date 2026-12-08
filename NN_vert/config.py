@@ -14,7 +14,7 @@ A_TREPANO = 1.5 * 25.4 / 2   # Radio del trépano [mm] (igual que Fase B)
 # ─────────────────────────────────────────────────────────────
 # CAMINO AL ARCHIVO DE DATASET
 # ─────────────────────────────────────────────────────────────
-DATASET_PATH = "datos/dataset_UCS_sintetico.csv"
+DATASET_PATH = "datos/dataset_UCS_real.csv"
 
 # ─────────────────────────────────────────────────────────────
 # HIPERPARÁMETROS DE LA RED
@@ -24,9 +24,9 @@ DATASET_PATH = "datos/dataset_UCS_sintetico.csv"
 # naciones de ROP/RPM). Una red tan grande como la de Fase B (64,64,64)
 # memorizaría el dataset real en vez de generalizar. 3 inputs -> problema
 # simple, no hace falta mucha capacidad.
-ARQUITECTURA = [3, 8, 8, 1]   # [n_inputs, oculta1, oculta2, n_outputs] <<<< AJUSTAR
+ARQUITECTURA = [3, 64, 64, 1]   # [n_inputs, oculta1, oculta2, n_outputs] <<<< AJUSTAR
 LR_ADAM      = 1e-3            # Learning rate para fase Adam
-N_EPOCHS     = 500             # Epochs de Adam
+N_EPOCHS     = 8000             # Epochs de Adam
 BATCH_SIZE   = 64              # <<<< AJUSTAR: dataset mucho más chico que Fase B (256)
 N_LBFGS      = 100              # Iteraciones de L-BFGS
 FRACCION_VAL = 0.2              # Fracción de PROBETAS para validación
